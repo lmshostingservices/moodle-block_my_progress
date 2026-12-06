@@ -2,7 +2,8 @@
 
 Give learners one clear view of their own progress across every course they are enrolled in as a learner.
 
-- Completion status and percentage for each learner course.
+- Each course shows its progress, start, completion and expiry dates as completed, in progress or not started.
+- Search courses, filter by status and sort by name, progress or end date.
 - Courses a person teaches are left out, so trainers do not see them as "Not started".
 - Hidden when someone has no learner courses (still visible in editing mode).
 - Each block instance is set up from its own configuration icon.
