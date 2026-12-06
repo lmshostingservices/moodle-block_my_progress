@@ -22,8 +22,9 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * My Progress block: a learner's progress across every course they take.
+ */
 class block_my_progress extends block_base {
     /**
      * Initialize the block.
@@ -62,7 +63,7 @@ class block_my_progress extends block_base {
      * @return stdClass
      */
     public function get_content() {
-        global $USER, $OUTPUT, $PAGE;
+        global $USER, $OUTPUT;
 
         if ($this->content !== null) {
             return $this->content;
@@ -76,11 +77,17 @@ class block_my_progress extends block_base {
             return $this->content;
         }
 
-        $PAGE->requires->css('/blocks/my_progress/styles.css');
-        $PAGE->requires->js_call_amd('block_my_progress/my_progress', 'init');
-
         $service = new \block_my_progress\progress_service();
         $data = $service->get_user_progress($USER->id);
+
+        // People who study nothing (trainers on a shared dashboard) see no block at all.
+        // The empty state is kept for editing mode so the block can still be placed.
+        if (empty($data['hascourses']) && !$this->page->user_is_editing()) {
+            return $this->content;
+        }
+
+        $this->page->requires->css('/blocks/my_progress/styles.css');
+        $this->page->requires->js_call_amd('block_my_progress/my_progress', 'init');
 
         $this->content->text = $OUTPUT->render_from_template('block_my_progress/my_progress', $data);
 

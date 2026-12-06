@@ -3,7 +3,6 @@
  * Design: Matches AI Quick Links block interactions
  *
  * @module     block_my_progress/my_progress
- * @package    block_my_progress
  * @copyright  2025 AI Grader <support@aigrader.io>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -32,7 +31,6 @@ define([], function() {
         var containers = document.querySelectorAll('[data-region="my-progress"]');
 
         if (containers.length === 0) {
-            console.warn('[My Progress] No containers found with data-region="my-progress"');
             return;
         }
 
@@ -231,7 +229,7 @@ define([], function() {
         courses.forEach(function(course) {
             var courseName = course.querySelector('.mp-course-name');
             var name = courseName ? courseName.textContent.toLowerCase().trim() : '';
-            
+
             if (normalizedQuery === '' || name.indexOf(normalizedQuery) !== -1) {
                 course.removeAttribute('data-search-hidden');
                 // Only show if not hidden by filter

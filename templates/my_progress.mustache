@@ -1,10 +1,111 @@
 {{!
-    My Progress block template.
-    Design: Matches AI Quick Links block styling
+    This file is part of Moodle - http://moodle.org/
 
-    @package    block_my_progress
-    @copyright  2025 AI Grader <support@aigrader.io>
-    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_my_progress/my_progress
+
+    A learner's progress across every course they take, grouped by category.
+
+    Example context (json):
+    {
+        "hascourses": true,
+        "categories": [
+            {
+                "categoryid": "2",
+                "categoryname": "Certificate III in Fitness",
+                "courses": [
+                    {
+                        "courseid": "4",
+                        "coursename": "HLTWHS001 Participate in workplace health and safety",
+                        "courseurl": "https://example.com/course/view.php?id=2",
+                        "progress": 100,
+                        "progresswidth": 100,
+                        "enroldate": "6 December",
+                        "enddate": "2 December",
+                        "enddatesort": "2026-12-02",
+                        "hasenddate": true,
+                        "iscompleted": true,
+                        "completeddate": "1 December",
+                        "isoverdue": false,
+                        "isinprogress": false,
+                        "isnotstarted": false,
+                        "status": "completed",
+                        "statusclass": "mp-complete",
+                        "activities": [
+                            {
+                                "cmid": "3",
+                                "name": "Knowledge assessment (HLTWHS001)",
+                                "modname": "quiz",
+                                "iscomplete": true,
+                                "isfailed": false,
+                                "ispending": false,
+                                "url": "https://example.com/mod/page/view.php?id=1"
+                            },
+                            {
+                                "cmid": "5",
+                                "name": "Learner guide (HLTWHS001)",
+                                "modname": "page",
+                                "iscomplete": true,
+                                "isfailed": false,
+                                "ispending": false,
+                                "url": "https://example.com/mod/page/view.php?id=1"
+                            }
+                        ],
+                        "hasactivities": true,
+                        "activitycount": 3,
+                        "hasmore": false,
+                        "morecount": 0,
+                        "allactivities": [
+                            {
+                                "cmid": "3",
+                                "name": "Knowledge assessment (HLTWHS001)",
+                                "modname": "quiz",
+                                "iscomplete": true,
+                                "isfailed": false,
+                                "ispending": false,
+                                "url": "https://example.com/mod/page/view.php?id=1"
+                            },
+                            {
+                                "cmid": "5",
+                                "name": "Learner guide (HLTWHS001)",
+                                "modname": "page",
+                                "iscomplete": true,
+                                "isfailed": false,
+                                "ispending": false,
+                                "url": "https://example.com/mod/page/view.php?id=1"
+                            }
+                        ],
+                        "motivationtext": "Course completed!",
+                        "showmotivation": true
+                    }
+                ],
+                "catcompleted": 2,
+                "catinprogress": 1,
+                "catnotstarted": 0,
+                "catremaining": 1,
+                "coursecount": 3,
+                "catstatus": "inprogress",
+                "catstatusclass": "mp-cat-in-progress"
+            }
+        ],
+        "totalcourses": 5,
+        "completedcount": 2,
+        "inprogresscount": 1,
+        "notstartedcount": 2
+    }
 }}
 <div class="mp-container" data-region="my-progress">
     <div class="mp-content">

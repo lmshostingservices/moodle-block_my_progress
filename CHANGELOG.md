@@ -2,6 +2,19 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.3.0] - 2026-12-06
+
+### Fixed
+- **Trainers saw their teaching courses as "Not started".** The block listed every enrolment,
+  including courses the user teaches, where Moodle never tracks completion. It now lists only
+  courses where the user is a learner (`moodle/course:isincompletionreports`).
+- People with no learner courses no longer see an empty block (it still shows in editing mode).
+- Removed a duplicated language string and finished the Moodle code checker clean-up.
+
+### Changed
+- Declared support for Moodle 4.1 to 5.3 (checked on 5.3.2).
+- Added PHPUnit coverage and Moodle plugin CI.
+
 ## [2.2.7] - 2026-04-23
 
 ### Fixed

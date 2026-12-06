@@ -15,18 +15,26 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * block_my_progress file.
+ * Privacy provider for block_my_progress.
  *
  * @package    block_my_progress
  * @copyright  2026 LMS-Labs
- * @license    http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace block_my_progress\privacy;
 
 use core_privacy\local\metadata\null_provider;
 
+/**
+ * Privacy provider: the block shows existing completion data and stores none.
+ */
 class provider implements null_provider {
+    /**
+     * Explain why the block stores no personal data.
+     *
+     * @return string Language string identifier.
+     */
     public static function get_reason(): string {
         return 'privacy:metadata';
     }

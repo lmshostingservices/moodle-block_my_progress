@@ -28,6 +28,6 @@ if ($hassiteconfig) {
     $settings->add(new admin_setting_heading(
         'block_my_progress/general_header',
         get_string('pluginname', 'block_my_progress'),
-        'This block has no configurable site-wide settings. Appearance and behaviour are controlled per-instance via the block configuration icon.'
+        get_string('settingsheaderdesc', 'block_my_progress')
     ));
 }
