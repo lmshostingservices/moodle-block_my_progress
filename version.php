@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_my_progress';
-$plugin->version   = 2026120600;
+$plugin->version   = 2026120601;
 $plugin->requires = 2022112800; // Moodle 4.1+.
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release   = '2.3.0';
+$plugin->release   = '2.3.1';
 $plugin->supported = [401, 503]; // Moodle 4.1 to 5.3.

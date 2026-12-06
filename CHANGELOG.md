@@ -2,6 +2,12 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [2.3.1] - 2026-12-06
+
+### Changed
+- Rewrote the README with a proper description, requirements and installation steps. No change to
+  how the block works.
+
 ## [2.3.0] - 2026-12-06
 
 ### Fixed
